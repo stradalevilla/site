@@ -2,7 +2,6 @@ import Image from 'next/image';
 import { DecorativeGraphic } from '@/components/decorative-graphic';
 import { DivisorCapitulo } from '@/components/divisor-capitulo';
 import { BlocoPedroCosta } from '@/components/bloco-pedro-costa';
-import { TOTAL_LOTES } from '@/lib/lotes';
 
 /**
  * O fundador e os stakeholders: o divisor de capítulo navy e, logo abaixo, o
@@ -117,20 +116,21 @@ export function FundadorSection({
                     <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
                       <div>
                         <span data-surgir="subir" className="mb-6 block font-heading text-sm font-thin uppercase italic tracking-[0.3em] text-[#D07748] md:text-base">
-                          Desenvolvimento e produto
+                          Comercialização
                         </span>
                         <h3 data-surgir="subir" className="mb-8 font-heading text-2xl font-light uppercase italic leading-snug text-navy md:text-3xl lg:text-4xl">
                           Marcello Romero
                         </h3>
                         <div className="max-w-md space-y-5">
                           <p data-surgir="subir" className="font-body text-sm leading-relaxed text-gray-700 md:text-base">
-                            Marcello responde pelo desenvolvimento do produto e pelo redesenho dos
-                            lotes, com revisão atrás de revisão do masterplan.
+                            Marcello Romero é CEO da Bossa Nova Sotheby’s International Realty, a
+                            casa que está à frente da comercialização do Villa Stradale.
                           </p>
                           <p data-surgir="subir" className="font-body text-sm leading-relaxed text-gray-700 md:text-base">
-                            Cada um dos {TOTAL_LOTES} terrenos precisava ter a sua vista, a sua
-                            frente de água ou o seu recuo de mata. Nenhum lote sobra para fechar
-                            conta.
+                            Com Pedro Costa, Greg Bousquet e Orsini, participou do desenho do projeto
+                            a oito mãos. Os lotes foram desenhados para que cada proprietário tivesse
+                            uma vista privilegiada da represa, com o máximo aproveitamento do sol e
+                            da privacidade.
                           </p>
                         </div>
                       </div>
@@ -139,7 +139,7 @@ export function FundadorSection({
                         <div data-surgir="imagem" className="relative h-[280px] md:h-[360px] lg:h-[400px]">
                           <Image
                             src="/images/pessoas/marcello-romero.jpg"
-                            alt="Marcello Romero, responsável pelo desenvolvimento do produto"
+                            alt="Marcello Romero, CEO da Bossa Nova Sotheby’s International Realty"
                             fill
                             className="object-cover"
                             sizes="(max-width: 1024px) 100vw, 50vw"
