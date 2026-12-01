@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { guardarOrigem, origemDoEnvio, TEXTO_DO_ACEITE } from '@/lib/contato';
+import { mascaraDoTelefone, telefoneNoPadrao } from '@/lib/telefone';
 
 const CAMPO =
   // 16px no celular: abaixo disso o iPhone amplia a página ao tocar no campo
@@ -34,7 +35,7 @@ function AceiteComLink() {
  * navegador colocaria nome, e-mail e telefone na URL.
  */
 export function FormularioInteresse() {
-  const [estado, setEstado] = useState<'parado' | 'enviando' | 'enviado' | 'corrigir' | 'erro'>('parado');
+  const [estado, setEstado] = useState<'parado' | 'enviando' | 'enviado' | 'corrigir' | 'telefone' | 'erro'>('parado');
 
   useEffect(() => {
     guardarOrigem();
@@ -47,6 +48,11 @@ export function FormularioInteresse() {
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const dados = new FormData(e.currentTarget);
+    // o CRM só aceita o telefone completo (55 + DDD + número): avisa antes de enviar
+    if (!telefoneNoPadrao(String(dados.get('telefone') ?? ''))) {
+      setEstado('telefone');
+      return;
+    }
     setEstado('enviando');
     try {
       const resposta = await fetch('/api/contato', {
@@ -98,7 +104,23 @@ export function FormularioInteresse() {
         title="Confira o e-mail: ele precisa terminar em algo como .com"
         className={CAMPO}
       />
-      <input type="tel" name="telefone" placeholder="Telefone" autoComplete="tel" required minLength={8} maxLength={40} className={CAMPO} />
+      {/* Formata enquanto digita: (11) 98765-4321. Quem mora fora começa com + e o código do país. */}
+      <input
+        type="tel"
+        name="telefone"
+        placeholder="Telefone com DDD"
+        autoComplete="tel"
+        inputMode="tel"
+        required
+        minLength={8}
+        maxLength={20}
+        onInput={(e) => {
+          e.currentTarget.value = mascaraDoTelefone(e.currentTarget.value);
+          if (estado === 'telefone') setEstado('parado');
+        }}
+        aria-invalid={estado === 'telefone' || undefined}
+        className={CAMPO}
+      />
 
       {/* Isca para robôs: quem preenche isto não é gente */}
       <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
@@ -111,11 +133,13 @@ export function FormularioInteresse() {
         </span>
       </label>
 
-      {(estado === 'erro' || estado === 'corrigir') && (
+      {(estado === 'erro' || estado === 'corrigir' || estado === 'telefone') && (
         <p role="alert" className="font-body text-sm text-[#F2A06A]">
-          {estado === 'corrigir'
-            ? 'Confira o e-mail e o telefone e envie de novo.'
-            : 'Não foi possível enviar agora. Tente de novo em instantes.'}
+          {estado === 'telefone'
+            ? 'Confira o telefone: DDD e número, como (11) 98765-4321. Fora do Brasil, comece com + e o código do país.'
+            : estado === 'corrigir'
+              ? 'Confira o e-mail e o telefone e envie de novo.'
+              : 'Não foi possível enviar agora. Tente de novo em instantes.'}
         </p>
       )}
 

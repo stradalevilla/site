@@ -4,6 +4,7 @@ import { TEXTO_DO_ACEITE, type Contato } from '@/lib/contato';
 import { enviarAoCrm } from '@/lib/crm';
 import { classificarOrigem } from '@/lib/origem';
 import { doProprioSite } from '@/lib/pedido';
+import { telefoneNoPadrao } from '@/lib/telefone';
 
 export const dynamic = 'force-dynamic';
 /** O envio ao CRM roda depois da resposta, dentro deste tempo: até três tentativas de oito segundos */
@@ -76,11 +77,14 @@ export async function POST(req: Request) {
 
   const nome = texto(corpo.nome, 120);
   const email = texto(corpo.email, 160)?.toLowerCase();
-  const telefone = texto(corpo.telefone, 40);
-  const digitos = telefone?.replace(/\D/g, '').length ?? 0;
+  // guardado já no formato do CRM (55DD987654321); quem mora fora fica com o "+" na frente,
+  // para o painel não confundir o número com um brasileiro sem o 55
+  const digitado = texto(corpo.telefone, 40) ?? '';
+  const padrao = telefoneNoPadrao(digitado);
+  const telefone = padrao && !padrao.startsWith('55') ? `+${padrao}` : padrao;
   const aceite = corpo.aceite === true || corpo.aceite === 'on';
 
-  if (!nome || !email || !/^[^@\s?&=%#]+@[^@\s?&=%#]+\.[^@\s?&=%#]+$/.test(email) || digitos < 8 || digitos > 15 || !aceite) {
+  if (!nome || !email || !/^[^@\s?&=%#]+@[^@\s?&=%#]+\.[^@\s?&=%#]+$/.test(email) || !telefone || !aceite) {
     return json ? NextResponse.json({ ok: false, error: 'dados invalidos' }, { status: 400 }) : voltar('erro');
   }
 

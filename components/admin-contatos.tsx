@@ -5,6 +5,7 @@ import { Info } from 'lucide-react';
 import { ExplicacaoDaOrigem, ICONE_DA_ORIGEM, ICONE_DE_TODOS, ICONE_SEM_ORIGEM, quantosContatos } from '@/components/plataforma/origens';
 import { dataDoContato, resumoDaOrigem, situacaoNoCrm, type Contato } from '@/lib/contato';
 import { ROTULO_DA_ORIGEM, type Origem } from '@/lib/origem';
+import { telefoneParaLer } from '@/lib/telefone';
 
 const COLUNAS = ['Data e hora', 'Nome', 'E-mail', 'Telefone', 'Origem', 'CRM', 'Enviou em', 'Aparelho', 'Local'];
 
@@ -104,7 +105,7 @@ export function TabelaDeContatos({ contatos }: { contatos: Contato[] }) {
                       {c.email}
                     </a>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 tabular-nums">{c.telefone}</td>
+                  <td className="whitespace-nowrap px-4 py-3 tabular-nums">{telefoneParaLer(c.telefone)}</td>
                   <td className="px-4 py-3">
                     <span className="flex items-center gap-1.5 font-medium">
                       <Icone size={15} strokeWidth={1.7} className="shrink-0 text-[#D07748]" aria-hidden />

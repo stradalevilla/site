@@ -7,6 +7,7 @@ import { TelaInterna } from '@/components/plataforma/tela-interna';
 import { usuarioLogado } from '@/lib/acesso';
 import { dataDoContato, resumoDaOrigem, situacaoNoCrm, telefoneNoWhatsapp, type Contato } from '@/lib/contato';
 import { ROTULO_DA_ORIGEM } from '@/lib/origem';
+import { telefoneParaLer } from '@/lib/telefone';
 import { criarSupabaseAdmin } from '@/lib/supabase/admin';
 
 export const metadata: Metadata = { title: 'Contato' };
@@ -77,14 +78,14 @@ export default async function ContatoPage({ params }: { params: Promise<{ id: st
     <TelaInterna titulo={c.nome} voltar="/contatos">
       <div className="space-y-4">
         <div className="flex gap-2">
-          <Acao href={`tel:${c.telefone.replace(/[^\d+]/g, '')}`} Icone={Phone} rotulo="Ligar" />
+          <Acao href={`tel:+${telefoneNoWhatsapp(c.telefone)}`} Icone={Phone} rotulo="Ligar" />
           <Acao href={`https://wa.me/${telefoneNoWhatsapp(c.telefone)}`} Icone={MessageCircle} rotulo="WhatsApp" novaAba />
           <Acao href={`mailto:${encodeURIComponent(c.email).replace('%40', '@')}`} Icone={Mail} rotulo="E-mail" />
         </div>
 
         <dl className={`${CARTAO} divide-y divide-white/10`}>
           <Item rotulo="E-mail" valor={c.email} />
-          <Item rotulo="Telefone" valor={c.telefone} />
+          <Item rotulo="Telefone" valor={telefoneParaLer(c.telefone)} />
           <Item rotulo="Recebido em" valor={dataDoContato(c.criado_em)} />
         </dl>
 

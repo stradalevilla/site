@@ -1,6 +1,7 @@
 import type { Contato } from '@/lib/contato';
 import { classificarOrigem, utmDoTrafegoPago } from '@/lib/origem';
 import { criarSupabaseAdmin } from '@/lib/supabase/admin';
+import { telefoneNoPadrao } from '@/lib/telefone';
 
 const ESPERA_MS = 8000;
 
@@ -16,7 +17,9 @@ export function dadosParaOCrm(c: Contato) {
     criado_em: c.criado_em,
     nome: c.nome,
     email: c.email,
-    telefone: c.telefone,
+    // o SIGAV só reconhece 55DD987654321: só números, com o país. Os contatos antigos, de antes
+    // do campo com máscara, também saem assim no reenvio
+    telefone: telefoneNoPadrao(c.telefone) ?? c.telefone.replace(/\D/g, ''),
     origem,
     ...(origem === 'pago' ? utmDoTrafegoPago(c) : { utm_source: '', utm_medium: '', utm_campaign: '' }),
   };

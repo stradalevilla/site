@@ -14,7 +14,7 @@ export function MasterplanSection() {
       <div className="container mx-auto px-4 md:px-8">
         <div className="relative h-[640px] w-full md:h-[820px] lg:h-[920px]">
           <Image
-            src="/images/Masterplan.png"
+            src="/images/implantacao/masterplan-implantacao-nov26.jpg"
             alt="Masterplan Villa Stradale"
             fill
             className="object-cover"
