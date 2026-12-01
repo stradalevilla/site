@@ -167,7 +167,7 @@ export function ImplantacaoEditor({ iniciais }: { iniciais: LoteContorno[] }) {
         <div style={{ width: `${zoom * 100}%` }}>
           <div className="relative select-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/implantacao/masterplan-implantacao.jpg" alt="" className="block w-full" draggable={false} />
+            <img src="/images/implantacao/masterplan-implantacao-nov26.jpg" alt="" className="block w-full" draggable={false} />
             <svg
               ref={svgRef}
               viewBox={`0 0 ${W} ${H}`}

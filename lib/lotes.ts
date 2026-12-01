@@ -1,3 +1,10 @@
+/**
+ * 54 é o número da COMUNICAÇÃO: todo título e texto do site e do Book Digital
+ * diz "54 lotes", mesmo que o masterplan desenhe 52 (o cliente explica: 52
+ * lotes residenciais + 2 áreas comuns). Regra reafirmada pelo Gustavo em
+ * 01/12/2026, depois de uma troca para 52 que foi desfeita: não usar 52 em
+ * texto, e não chamar os 54 de "residenciais".
+ */
 export const TOTAL_LOTES = 54;
 
 /**
@@ -8,14 +15,10 @@ export const TOTAL_LOTES = 54;
  * área, nem contorno, nem imagem: /lotes/53 respondia 200 com o cabeçalho
  * vazio e a planta quebrada, e as duas estavam listadas no sitemap para o
  * Google indexar.
- *
- * TOTAL_LOTES continua 54 de propósito: é o número que o cliente usa na copy.
- * Falta confirmar com ele QUAIS dois dos 54 são área comum — se não forem o
- * 53 e o 54, é só trocar os números aqui.
  */
 export const LOTES_INDISPONIVEIS: number[] = [53, 54];
 
-/** Números de todos os lotes existentes (01–54) */
+/** Números de todos os lotes existentes (01–52) */
 export const lotesDisponiveis = Array.from(
   { length: TOTAL_LOTES },
   (_, i) => i + 1
@@ -235,7 +238,8 @@ export const lotesData: Record<number, LoteData> = Object.fromEntries(
         area: areas[n],
         parametros: parametrosPorLote[n],
         masterplan: {
-          src: `${MARCACOES}/masterplan-lote-${pad}.jpg`,
+          // masterplan novo (nov/2026), gerado por scripts/masterplan-lotes.py
+          src: `${MARCACOES}/masterplan-lote-${pad}-nov26.jpg`,
           width: 2200,
           height: 1228,
         },

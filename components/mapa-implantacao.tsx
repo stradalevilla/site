@@ -74,7 +74,7 @@ export function MapaImplantacao({
   return (
     <div className="relative" ref={quadroRef}>
       <Image
-        src="/images/implantacao/masterplan-implantacao.jpg"
+        src="/images/implantacao/masterplan-implantacao-nov26.jpg"
         alt="Implantação dos lotes no masterplan"
         width={IMPLANTACAO_CANVAS.width}
         height={IMPLANTACAO_CANVAS.height}

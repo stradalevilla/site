@@ -58,9 +58,9 @@ const amenities = [
     texto:
       'Três spots de pouso integrados à paisagem, recuados em relação ao centro de convivência. A linha de silêncio mantém o heliponto afastado e resguarda as quadras.',
     programa: ['Três spots de pouso', 'Recuado do centro de convivência'],
-    imagem: '/images/amenities/heliponto.jpg',
+    imagem: '/images/amenities/heliponto-embarque.jpg',
     filmes: ['/videos/heliponto-helicoptero'],
-    alt: 'Heliponto na beira da represa com helicóptero pousado',
+    alt: 'Pai e filha embarcando no helicóptero, no gramado da península, com a represa ao fundo',
   },
 ];
 

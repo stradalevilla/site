@@ -1,7 +1,8 @@
 /**
  * O Book Digital como apresentação: as telas do PDF 04_79, com o texto do book e as imagens do
  * site sempre que ele já tem a mesma cena. O que só existe no book vem do PDF digital
- * (scripts/book-digital-imagens.mjs). O book diz 54 lotes: aqui são 52, como no site e na planta.
+ * (scripts/book-digital-imagens.mjs). Nos textos são 54 lotes, como no book e no site (regra do
+ * Gustavo, 01/12/2026); o mapa de lotes mostra os 52 desenhados na planta.
  *
  * As medidas estão em pontos da página dupla do book, 1361 x 964, tiradas do próprio PDF: com
  * a tela deitada, a apresentação monta cada tela como o book. Com o celular em pé, cada tela é

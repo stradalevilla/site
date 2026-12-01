@@ -401,8 +401,8 @@ export default function Localizacao() {
 
                     <div data-surgir="imagem" className="relative h-[280px] w-full md:h-[360px] lg:h-[420px]">
                       <Image
-                        src="/images/amenities/heliponto.jpg"
-                        alt="Heliponto da península, com helicóptero pousado e a represa ao fundo"
+                        src="/images/amenities/heliponto-embarque.jpg"
+                        alt="Pai e filha embarcando no helicóptero, no gramado da península, com a represa ao fundo"
                         fill
                         className="object-cover"
                         sizes="(max-width: 1024px) 100vw, 50vw"
